@@ -30,8 +30,9 @@ and PRIL baseline onto Contiki-NG 4.4, because FIT IoT-LAB's firmware
 build flow for the M3 nodes targets 4.4, not 5.1. The protocol logic is
 identical; only the host OS version and a handful of API shims differ.
 
-The 4.4 backport is not public yet. If you need it to reproduce the
-testbed results, please open an issue in this repository.
+The backport is in
+**[contiki-ng-rl-asl-4.4](https://github.com/fdojurado/contiki-ng-rl-asl-4.4)**
+(branch `fit-iot-lab`).
 
 ### Where to read the code
 
@@ -90,7 +91,8 @@ A few rough edges to be aware of when reading the code:
   copy of the `examples/rl-asl/*.{c,h}` glue files; the copies under
   `idle-listening-mobility/` are the ones used by the mobility runs.
 - The FIT IoT-LAB testbed code is a separate Contiki-NG 4.4 backport
-  (see above), not a branch of this repo.
+  ([contiki-ng-rl-asl-4.4](https://github.com/fdojurado/contiki-ng-rl-asl-4.4)),
+  not a branch of this repo.
 
 If you are reproducing a specific paper result, find the matching
 `.csc` file under `examples/rl-asl/idle-listening/` — its filename
