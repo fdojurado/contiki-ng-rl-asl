@@ -46,8 +46,13 @@ The backport is in
 | `rl-asl-unicast-rule.c`           | RL-ASL Orchestra rule (per-neighbor variant). |
 | `rl-asl-unicast-link-based.c`     | RL-ASL-LB variant (link-based scheduling, the *RL-ASL-LB* configuration in the paper). |
 
-The pretrained, federated-averaged Q-table consumed in eval mode lives
-under `examples/rl-asl/models/topology-a/rl-asl-federated-q-global.h`.
+The pretrained, federated-averaged Q-table loaded by the
+`rl-asl-eval-ai-topology` and `rl-asl-link-based` simulations lives under
+`examples/rl-asl/idle-listening/results/topology-a/rl-asl-federated-q-global.h`.
+The `rl-asl-eval-ai-scenario` simulations load per-scenario tables from its
+`scenario-1/`, `scenario-2/` and `scenario-3/` subfolders.
+The table under `examples/rl-asl/models/topology-a/` is an earlier one. It is
+used only when `MAKE_WITH_RL_ASL_MODEL` is not set (the Makefile default).
 
 #### PRIL baseline — `os/services/pril/`
 
@@ -75,7 +80,8 @@ service: `pril.{c,h}`, `pril-nbr.{c,h}`, `pril-unicast-link-based.c`,
 | `idle-listening-mobility/`        | Mobility variant of the idle-listening experiment. **`mobility` branch only.** |
 | `rpl-mobility/`                   | Vanilla RPL+TSCH mobility baseline. **`mobility` branch only.** |
 | `orchestra/`                      | Orchestra-only baseline application. |
-| `models/topology-a/`              | Pretrained per-topology Q-tables consumed in eval mode. |
+| `idle-listening/results/topology-a/` | Pretrained Q-tables loaded by the evaluation simulations: one for the topology, and one per scenario in `scenario-1/` to `scenario-3/`. |
+| `models/topology-a/`              | Earlier Q-table, used as the Makefile default. |
 | `script.js`, `script-training.js`, `script-eval.js` | Cooja test scripts that drive training and evaluation runs. |
 | `scripts/`                        | Python analysis pipeline: log parsing (`process_logs.py`, `process_folder_samples.py`), per-flow latency/jitter (`delay.py`), energest decoding (`power_trace.py`), federated averaging (`fedavg.py`), Q-learning trace tools (`rl_asl_trace.py`, `rl_asl_q_table.py`), the `mobile-pattern.py` motion script, and the matplotlib `plot/` package used to produce the paper's figures. |
 | Root-level glue: `rl-asl-handshake.{c,h}`, `rl-asl-data-packet-generator.{c,h}`, `rl-asl-data-packet-processor.{c,h}`, `rl-asl-net*.{c,h}`, `rl-asl-routing.{c,h}`, `rl-asl-packets.h`, `rl-asl-buf.{c,h}`, `rl-asl-ds-nbr.{c,h}`, `rl-asl-utils.{c,h}` | Application-level glue used by the example: parent/child handshake, traffic generator, packet processor, neighbor bookkeeping. `idle-listening-mobility/` carries a partly-duplicated copy of these files for the mobility variant. |
